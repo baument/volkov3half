@@ -18,7 +18,7 @@ public:
      * @param matrix Исходная матрица.
      * @param generator Источник значений для метода fill().
      */
-    Task1(Matrix<int> matrix, Generator& generator);
+    Task1(Matrix<int> matrix, const Generator& generator);
 
     /**
      * @brief Поменять знак максимального элемента в каждой строке.

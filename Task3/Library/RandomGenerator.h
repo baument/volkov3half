@@ -12,10 +12,10 @@ class RandomGenerator : public Generator
 {
 private:
     /** @brief Движок генерации псевдослучайных чисел. */
-    mt19937 engine_;
+    mutable mt19937 engine_;
 
     /** @brief Распределение чисел от minimum до maximum включительно. */
-    uniform_int_distribution<int> distribution_;
+    mutable uniform_int_distribution<int> distribution_;
 
 public:
     /**
@@ -24,12 +24,12 @@ public:
      * @param maximum Верхняя граница включительно.
      * @throws invalid_argument Если minimum больше maximum.
      */
-    RandomGenerator(int minimum, int maximum);
+    RandomGenerator(const int minimum, const int maximum);
 
     /**
      * @brief Получить случайное число в заданном диапазоне.
      * @return Случайное целое число.
      */
-    int generate() override;
+    int generate() const override;
 };
 }

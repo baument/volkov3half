@@ -7,7 +7,7 @@ using namespace std;
 
 namespace miit::algebra
 {
-Task1::Task1(Matrix<int> matrix, Generator& generator)
+Task1::Task1(Matrix<int> matrix, const Generator& generator)
     : Exercise(move(matrix), generator)
 {
 }

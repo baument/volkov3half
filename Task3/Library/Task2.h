@@ -18,7 +18,7 @@ public:
      * @param matrix Исходная матрица.
      * @param generator Источник значений для метода fill().
      */
-    Task2(Matrix<int> matrix, Generator& generator);
+    Task2(Matrix<int> matrix, const Generator& generator);
 
     /**
      * @brief Построить матрицу с дополнительными нулевыми столбцами.

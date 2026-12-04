@@ -18,7 +18,7 @@ protected:
     Matrix<int> matrix_;
 
     /** @brief Источник значений для заполнения матрицы. */
-    Generator& generator_;
+    const Generator& generator_;
 
 public:
     /**
@@ -26,7 +26,7 @@ public:
      * @param matrix Матрица для задания, копируется или перемещается внутрь.
      * @param generator Генератор, который должен существовать дольше задания.
      */
-    Exercise(Matrix<int> matrix, Generator& generator);
+    Exercise(Matrix<int> matrix, const Generator& generator);
 
     /** @brief Виртуальный деструктор для корректной работы наследников. */
     virtual ~Exercise();

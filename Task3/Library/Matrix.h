@@ -51,6 +51,20 @@ public:
         data_.assign(rows, vector<T>(columns, value));
     }
 
+    /**
+     * @brief Создать матрицу нужного размера и сразу заполнить генератором.
+     * @param rows Количество строк.
+     * @param columns Количество столбцов.
+     * @param generator Источник значений для элементов матрицы.
+     * @throws invalid_argument Если нулевая только одна из размерностей.
+     * @throws runtime_error Если генератор не смог получить число.
+     */
+    Matrix(size_t rows, size_t columns, const Generator& generator)
+        : Matrix(rows, columns)
+    {
+        fill(generator);
+    }
+
     /** @brief Создать независимую копию матрицы. */
     Matrix(const Matrix&) = default;
 
@@ -143,7 +157,7 @@ public:
      * @param generator Источник очередных целых чисел.
      * @throws runtime_error Если генератор не смог получить число.
      */
-    void fill(Generator& generator)
+    void fill(const Generator& generator)
     {
         for (vector<T>& row : data_)
         {

@@ -18,12 +18,12 @@ public:
      * @brief Запомнить число для заполнения.
      * @param value Число, которое нужно повторять.
      */
-    explicit ConstantGenerator(int value);
+    explicit ConstantGenerator(const int value);
 
     /**
      * @brief Получить заданное число.
      * @return Число, переданное в конструктор.
      */
-    int generate() override;
+    int generate() const override;
 };
 }

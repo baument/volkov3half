@@ -13,12 +13,12 @@ class Generator
 {
 public:
     /** @brief Виртуальный деструктор базового класса. */
-    virtual ~Generator() = 0;
+    virtual ~Generator() = default;
 
     /**
      * @brief Получить следующее целое число.
      * @return Число, созданное конкретным генератором.
      */
-    virtual int generate() = 0;
+    virtual int generate() const = 0;
 };
 }

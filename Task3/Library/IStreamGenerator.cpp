@@ -11,7 +11,7 @@ IStreamGenerator::IStreamGenerator(istream& input)
 {
 }
 
-int IStreamGenerator::generate()
+int IStreamGenerator::generate() const
 {
     int value = 0;
     if (!(input_ >> value))

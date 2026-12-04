@@ -26,6 +26,6 @@ public:
      * @return Прочитанное число.
      * @throws runtime_error Если число прочитать не удалось.
      */
-    int generate() override;
+    int generate() const override;
 };
 }

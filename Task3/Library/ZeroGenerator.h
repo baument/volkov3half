@@ -14,6 +14,6 @@ public:
      * @brief Получить нулевой элемент.
      * @return Всегда 0.
      */
-    int generate() override;
+    int generate() const override;
 };
 }

@@ -75,11 +75,10 @@ void showResult(Exercise& exercise, const string& title)
  * @param rows Количество строк.
  * @param columns Количество столбцов.
  */
-void runTasks(Generator& generator, size_t rows, size_t columns)
+void runTasks(const Generator& generator, const size_t rows, const size_t columns)
 {
-    Task1 first(Matrix<int>(rows, columns), generator);
+    Task1 first(Matrix<int>(rows, columns, generator), generator);
     cout << "Заполняем " << rows * columns << " элементов матрицы.\n";
-    first.fill();
 
     // Сохраняем исходную матрицу до решения любой из задач.
     Matrix<int> original = first.getMatrix();
@@ -106,11 +105,11 @@ int main()
             return 1;
         }
 
-        cout << "\nВыбери заполнение:\n"
-                     "1 — Случайные числа\n"
-                     "2 — С клавиатуры\n"
-                     "3 — Нули\n"
-                     "4 — Одно число\n";
+        cout << "\nВыбери заполнение:\n";
+        cout << to_string(static_cast<int>(FillMode::Random)) << " — Случайные числа\n";
+        cout << to_string(static_cast<int>(FillMode::Keyboard)) << " — С клавиатуры\n";
+        cout << to_string(static_cast<int>(FillMode::Zero)) << " — Нули\n";
+        cout << to_string(static_cast<int>(FillMode::Constant)) << " — Одно число\n";
         const int choice = readInteger("Пункт меню: ");
         const size_t rows = static_cast<size_t>(rowCount);
         const size_t columns = static_cast<size_t>(columnCount);
